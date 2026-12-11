@@ -8,9 +8,9 @@ export const deleteSession = (db, id) => ({ ...db, sessions: db.sessions.filter(
 
 /**
  * Kiểm tra xung đột lịch: 2 ca cùng ngày, giờ giao nhau và
- *  - cùng giảng viên => "Trùng giảng viên"
+ *  - cùng giáo viên => "Trùng giáo viên"
  *  - cùng phòng (trừ Online) => "Trùng phòng"
- * Trả về object: { [sessionId]: ['Trùng giảng viên', ...] }
+ * Trả về object: { [sessionId]: ['Trùng giáo viên', ...] }
  */
 export function findConflicts(sessions, classes) {
   const teacherOf = Object.fromEntries(classes.map((c) => [c.id, c.teacherId]));
@@ -29,8 +29,8 @@ export function findConflicts(sessions, classes) {
         const b = list[j];
         if (!timeOverlap(a.start, a.end, b.start, b.end)) continue;
         if (teacherOf[a.classId] && teacherOf[a.classId] === teacherOf[b.classId]) {
-          add(a.id, 'Trùng giảng viên');
-          add(b.id, 'Trùng giảng viên');
+          add(a.id, 'Trùng giáo viên');
+          add(b.id, 'Trùng giáo viên');
         }
         if (a.room && a.room !== 'Online' && a.room === b.room) {
           add(a.id, 'Trùng phòng');

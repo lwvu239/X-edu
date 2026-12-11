@@ -13,7 +13,7 @@ export function AuthProvider({ children }) {
 
   const user = useMemo(() => db.users.find((u) => u.id === userId) || null, [db.users, userId]);
 
-  // Hồ sơ gắn với tài khoản (giảng viên / học viên / phụ huynh)
+  // Hồ sơ gắn với tài khoản (giáo viên / học viên / phụ huynh)
   const profile = useMemo(() => {
     if (!user) return null;
     const table = { teacher: db.teachers, student: db.students, parent: db.parents }[user.role];

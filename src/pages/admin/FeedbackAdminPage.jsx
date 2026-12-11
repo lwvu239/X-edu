@@ -23,7 +23,7 @@ export default function FeedbackAdminPage() {
 
   return (
     <div>
-      <PageHeader title="Hỗ trợ & Phản hồi" subtitle="Tiếp nhận phản hồi từ học viên, phụ huynh, giảng viên và cập nhật trạng thái xử lý" />
+      <PageHeader title="Hỗ trợ & Phản hồi" subtitle="Tiếp nhận phản hồi từ học viên, phụ huynh, giáo viên và cập nhật trạng thái xử lý" />
       <div className="mb-4 grid grid-cols-3 gap-3">
         {counts.map(([s, n]) => (
           <button key={s} onClick={() => setStatus(status === s ? '' : s)} className={`card p-4 text-left transition ${status === s ? 'ring-2 ring-blue-500' : ''}`}>

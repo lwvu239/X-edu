@@ -61,7 +61,7 @@ export default function LoginPage() {
           <h1 className="text-4xl font-bold leading-tight">Hệ thống quản lý đào tạo Trung tâm Anh ngữ X</h1>
           <p className="mt-4 text-blue-100">Tuyển sinh, xếp lớp, thời khóa biểu, điểm danh, giao bài, chấm điểm và theo dõi tiến độ — trên một nền tảng duy nhất.</p>
           <div className="mt-10 grid grid-cols-2 gap-4">
-            {[['20+', 'Học viên'], ['4', 'Lớp đang mở'], ['3', 'Giảng viên'], ['3', 'Gói học']].map(([n, l]) => (
+            {[['20+', 'Học viên'], ['4', 'Lớp đang mở'], ['3', 'Giáo viên'], ['3', 'Gói học']].map(([n, l]) => (
               <div key={l} className="rounded-2xl bg-white/10 p-4 backdrop-blur">
                 <p className="text-2xl font-bold">{n}</p>
                 <p className="text-sm text-blue-100">{l}</p>

@@ -13,7 +13,7 @@ export default function StudentResultsPage() {
     <div>
       <PageHeader
         title="Kết quả học tập"
-        subtitle="Chuyên cần, điểm từng bài, nhận xét của giảng viên và biểu đồ tiến bộ"
+        subtitle="Chuyên cần, điểm từng bài, nhận xét của giáo viên và biểu đồ tiến bộ"
         actions={
           <>
             <button className="btn btn-secondary" onClick={() => toast.info('Đã gửi yêu cầu đăng ký thi thử IELTS ngày 19/12/2026 (giả lập)')}>

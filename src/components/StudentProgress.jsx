@@ -56,10 +56,10 @@ export default function StudentProgress({ studentId }) {
           )}
         </div>
 
-        {/* Nhận xét mới nhất của giảng viên */}
+        {/* Nhận xét mới nhất của giáo viên */}
         <div className="card p-5 lg:col-span-2">
           <h3 className="flex items-center gap-2 font-semibold text-slate-900">
-            <MessageSquareQuote className="h-4 w-4 text-blue-600" /> Nhận xét của giảng viên
+            <MessageSquareQuote className="h-4 w-4 text-blue-600" /> Nhận xét của giáo viên
           </h3>
           <div className="mt-3 space-y-3">
             {scores.filter((s) => s.comment).length === 0 && <p className="text-sm text-slate-500">Chưa có nhận xét.</p>}

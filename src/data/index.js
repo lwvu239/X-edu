@@ -37,7 +37,7 @@ function generateSessions() {
       });
     });
   }
-  // Một buổi học bù cố tình xếp TRÙNG phòng P201 và trùng giảng viên với lớp IF-01
+  // Một buổi học bù cố tình xếp TRÙNG phòng P201 và trùng giáo viên với lớp IF-01
   // để minh họa cảnh báo xung đột (màu đỏ) trên thời khóa biểu.
   list.push({
     id: 'SS-MK-01', classId: 'C4', date: '2026-12-02', start: '18:30', end: '20:00',

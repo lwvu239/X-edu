@@ -9,7 +9,7 @@ export default function ParentProgressPage() {
   if (!child) return <div className="card"><EmptyState icon={Users} title="Tài khoản chưa liên kết học viên" /></div>;
   return (
     <div>
-      <PageHeader title={`Tiến độ học tập: ${child.name}`} subtitle="Trạng thái bài tập (Đã nộp / Chưa nộp / Trễ hạn), điểm bài test và nhận xét của giảng viên" />
+      <PageHeader title={`Tiến độ học tập: ${child.name}`} subtitle="Trạng thái bài tập (Đã nộp / Chưa nộp / Trễ hạn), điểm bài test và nhận xét của giáo viên" />
       <StudentProgress studentId={child.id} />
     </div>
   );

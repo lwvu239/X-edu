@@ -30,7 +30,7 @@ export default function SchedulePage() {
     <div>
       <PageHeader
         title="Thời khóa biểu"
-        subtitle="Bấm vào một ca để chỉnh sửa. Ca bị trùng giảng viên/phòng hiển thị màu đỏ."
+        subtitle="Bấm vào một ca để chỉnh sửa. Ca bị trùng giáo viên/phòng hiển thị màu đỏ."
         actions={
           <>
             <button className="btn btn-secondary" onClick={() => setEditing({ type: 'Học bù' })}><Plus className="h-4 w-4" /> Thêm lịch học bù</button>
@@ -64,8 +64,8 @@ export default function SchedulePage() {
               <option value="">Tất cả lớp</option>
               {db.classes.map((c) => <option key={c.id} value={c.id}>{c.code}</option>)}
             </select>
-            <select className="input py-1.5 sm:w-48" value={teacherFilter} onChange={(e) => setTeacherFilter(e.target.value)} aria-label="Lọc giảng viên">
-              <option value="">Tất cả giảng viên</option>
+            <select className="input py-1.5 sm:w-48" value={teacherFilter} onChange={(e) => setTeacherFilter(e.target.value)} aria-label="Lọc giáo viên">
+              <option value="">Tất cả giáo viên</option>
               {db.teachers.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
             </select>
           </div>
@@ -130,7 +130,7 @@ function SessionForm({ session, onClose }) {
           <select className="input" value={form.classId} onChange={changeClass}>
             {db.classes.map((c) => <option key={c.id} value={c.id}>{c.code} · {c.name}</option>)}
           </select>
-          {teacher && <span className="mt-1 block text-xs text-slate-500">Giảng viên: {teacher.name}</span>}
+          {teacher && <span className="mt-1 block text-xs text-slate-500">Giáo viên: {teacher.name}</span>}
         </Field>
         <Field label="Loại ca">
           <select className="input" value={form.type} onChange={set('type')}>

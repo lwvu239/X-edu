@@ -184,7 +184,7 @@ function SubmitModal({ assignment, onClose }) {
           )}
           {file && <p className="mt-3 text-sm font-medium text-emerald-700">✓ {file.name}</p>}
         </div>
-        <Field label="Lời nhắn cho giảng viên">
+        <Field label="Lời nhắn cho giáo viên">
           <textarea className="input" rows={2} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Không bắt buộc" />
         </Field>
       </div>

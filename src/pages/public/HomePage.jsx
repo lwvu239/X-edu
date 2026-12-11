@@ -24,7 +24,7 @@ export default function HomePage() {
           <Logo />
           <nav className="hidden gap-6 text-sm font-medium text-slate-600 md:flex">
             <a href="#goi-hoc" className="hover:text-blue-600">Khóa học</a>
-            <a href="#giang-vien" className="hover:text-blue-600">Giảng viên</a>
+            <a href="#giang-vien" className="hover:text-blue-600">Giáo viên</a>
             <a href="#lien-he" className="hover:text-blue-600">Liên hệ</a>
           </nav>
           {user ? (
@@ -43,7 +43,7 @@ export default function HomePage() {
             <h1 className="mt-4 text-4xl font-extrabold leading-tight text-slate-900 md:text-5xl">
               Chinh phục IELTS & Tiếng Anh giao tiếp cùng <span className="text-blue-600">Trung tâm Anh ngữ X</span>
             </h1>
-            <p className="mt-4 text-lg text-slate-600">Lộ trình rõ ràng, lớp nhỏ, giảng viên 8.0+ và hệ thống theo dõi tiến độ minh bạch cho cả học viên lẫn phụ huynh.</p>
+            <p className="mt-4 text-lg text-slate-600">Lộ trình rõ ràng, lớp nhỏ, giáo viên 8.0+ và hệ thống theo dõi tiến độ minh bạch cho cả học viên lẫn phụ huynh.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#goi-hoc" className="btn btn-primary px-6 py-3">Xem gói học</a>
               <button className="btn btn-secondary px-6 py-3" onClick={() => setSelected(db.packages[0])}>Đăng ký học thử</button>
@@ -75,10 +75,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Giảng viên */}
+      {/* Giáo viên */}
       <section id="giang-vien" className="scroll-mt-20 bg-slate-50 py-16">
         <div className="mx-auto max-w-6xl px-4">
-          <h2 className="text-center text-3xl font-bold text-slate-900">Đội ngũ giảng viên</h2>
+          <h2 className="text-center text-3xl font-bold text-slate-900">Đội ngũ giáo viên</h2>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {db.teachers.map((t) => (
               <div key={t.id} className="card flex items-center gap-4 p-5">

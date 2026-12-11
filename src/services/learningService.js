@@ -44,7 +44,7 @@ export function submitTest(db, { assignmentId, studentId, answers }) {
   };
 }
 
-/* ---------- Chấm điểm & công bố (giảng viên) ---------- */
+/* ---------- Chấm điểm & công bố (giáo viên) ---------- */
 export const gradeSubmission = (db, id, { score, comment }) => ({
   ...db,
   submissions: db.submissions.map((s) => (s.id === id ? { ...s, score, comment, gradedAt: nowISO() } : s)),

@@ -1,4 +1,4 @@
-// ===== LỚP HỌC CỦA TÔI (Giảng viên chỉ thấy lớp được phân công) =====
+// ===== LỚP HỌC CỦA TÔI (Giáo viên chỉ thấy lớp được phân công) =====
 import { Link } from 'react-router-dom';
 import { BookOpen, Users, CalendarCheck, FileClock } from 'lucide-react';
 import { PageHeader, EmptyState, Badge } from '../../components/ui';

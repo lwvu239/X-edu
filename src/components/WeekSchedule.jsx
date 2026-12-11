@@ -8,7 +8,7 @@ import { byId } from '../services/selectors';
 /**
  * props:
  *  - sessions: danh sách ca học cần hiển thị
- *  - db: dữ liệu (để tra lớp, giảng viên)
+ *  - db: dữ liệu (để tra lớp, giáo viên)
  *  - conflicts: { sessionId: [lý do] } => tô đỏ ca bị trùng
  *  - onSessionClick: bấm vào ca (Quản lý dùng để sửa)
  *  - showJoin: hiện nút "Vào lớp Online"

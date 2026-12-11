@@ -45,7 +45,7 @@ export default function AdminDashboard() {
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <StatCard icon={Users} label="Tổng học viên" value={db.students.length} hint={`${activeStudents} đang học`} tone="blue" />
-        <StatCard icon={BookOpen} label="Số lớp" value={db.classes.length} hint={`${db.teachers.length} giảng viên`} tone="violet" />
+        <StatCard icon={BookOpen} label="Số lớp" value={db.classes.length} hint={`${db.teachers.length} giáo viên`} tone="violet" />
         <StatCard icon={CalendarCheck} label="Tỷ lệ chuyên cần" value={`${attendanceRate(allRecords) ?? 0}%`} hint="Có mặt + đi muộn" tone="green" />
         <StatCard icon={FileClock} label="Bài chưa chấm" value={ungradedCount(db)} hint="Đã nộp, chưa có điểm" tone="amber" />
       </div>
@@ -148,7 +148,7 @@ export default function AdminDashboard() {
         <h3 className="px-5 pt-5 font-semibold text-slate-900">Tổng hợp theo lớp</h3>
         <div className="table-wrap mt-3">
           <table className="table">
-            <thead><tr><th>Lớp</th><th>Giảng viên</th><th>Sĩ số</th><th>Chuyên cần</th><th>Điểm TB</th><th>Chưa chấm</th></tr></thead>
+            <thead><tr><th>Lớp</th><th>Giáo viên</th><th>Sĩ số</th><th>Chuyên cần</th><th>Điểm TB</th><th>Chưa chấm</th></tr></thead>
             <tbody>
               {stats.map((c) => (
                 <tr key={c.id}>

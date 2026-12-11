@@ -1,6 +1,6 @@
 # X-EduManage – Hệ thống quản lý đào tạo Trung tâm Anh ngữ X
 
-Bản **web demo** phục vụ thuyết minh và bảo vệ đồ án. Hệ thống có 4 vai trò (Quản lý đào tạo, Giảng viên, Học viên, Phụ huynh), có phân quyền và route guard. Dữ liệu dùng chung giữa các vai trò, nên thao tác của vai trò này hiển thị ngay ở vai trò khác.
+Bản **web demo** phục vụ thuyết minh và bảo vệ đồ án. Hệ thống có 4 vai trò (Quản lý đào tạo, Giáo viên, Học viên, Phụ huynh), có phân quyền và route guard. Dữ liệu dùng chung giữa các vai trò, nên thao tác của vai trò này hiển thị ngay ở vai trò khác.
 
 - **Công nghệ:** React 18 + Vite 5 + Tailwind CSS 3 + React Router 6 + Recharts + lucide-react (icon)
 - **Dữ liệu:** dữ liệu mẫu nằm trong `src/data/`, trạng thái giữ trong React Context và tự lưu vào `localStorage`. Chưa cần backend.
@@ -34,7 +34,7 @@ Mật khẩu mặc định của **mọi tài khoản** là `123456`. Ở trang 
 | Vai trò | Email | Ghi chú |
 |---|---|---|
 | Quản lý đào tạo | `admin@xedu.vn` | Đoàn Thanh Mai |
-| Giảng viên | `gv.lan@xedu.vn` | Cô Nguyễn Thị Lan, dạy lớp IF-01 và IF-02 |
+| Giáo viên | `gv.lan@xedu.vn` | Cô Nguyễn Thị Lan, dạy lớp IF-01 và IF-02 |
 | Học viên | `hv.minhanh@xedu.vn` | Phạm Minh Anh, lớp IF-01 |
 | Phụ huynh | `ph.hoa@xedu.vn` | Nguyễn Thị Hoa, mẹ của Minh Anh (IF-01) và Minh Khôi (GT-01) |
 
@@ -52,15 +52,15 @@ Một số tài khoản khác: `gv.hung@xedu.vn` (lớp II-01), `gv.ha@xedu.vn` 
 2. Đăng nhập **Quản lý**, vào *Gói học & Tuyển sinh* → tab *Danh sách đăng ký mới*:
    - Bấm **Xác nhận/Đóng phí** → trạng thái chuyển sang *Đã xác nhận*.
    - Bấm **Xếp lớp** và chọn lớp → trạng thái chuyển sang *Đã xếp lớp*. Hệ thống tự tạo hồ sơ học viên và tài khoản (email đã đăng ký / `123456`).
-3. Đăng nhập **Giảng viên** (cô Lan), vào *Lớp học của tôi* → **IF-01**:
+3. Đăng nhập **Giáo viên** (cô Lan), vào *Lớp học của tôi* → **IF-01**:
    - Tab *Điểm danh*: chọn buổi 04/12, tích trạng thái, bấm **Lưu điểm danh**.
    - Tab *Học tập & Bài tập*: bấm **Giao bài mới** (bài tập, hoặc bài test trắc nghiệm có thời gian làm bài).
 4. Đăng nhập **Học viên** (Minh Anh), vào *Bài tập & Kiểm tra*:
    - **Nộp bài** "Speaking Part 1": chọn file hoặc bấm "Ghi âm trực tiếp" (giả lập).
    - **Làm bài** "Mini test Unit 1-3": đồng hồ đếm ngược, 10 câu trắc nghiệm, hệ thống tự chấm.
-5. Quay lại **Giảng viên** → tab *Bài nộp & Kết quả*: nhập điểm và nhận xét, bấm **Lưu**, rồi bấm **Công bố điểm**.
+5. Quay lại **Giáo viên** → tab *Bài nộp & Kết quả*: nhập điểm và nhận xét, bấm **Lưu**, rồi bấm **Công bố điểm**.
 6. **Học viên** vào *Kết quả học tập*, **Phụ huynh** vào *Tiến độ học tập*: cả hai thấy điểm, nhận xét và biểu đồ tiến bộ.
-7. **Quản lý** vào *Thời khóa biểu*: ca học bù ngày 02/12 bị **tô đỏ** vì trùng giảng viên và trùng phòng P201. Bấm vào ca để sửa.
+7. **Quản lý** vào *Thời khóa biểu*: ca học bù ngày 02/12 bị **tô đỏ** vì trùng giáo viên và trùng phòng P201. Bấm vào ca để sửa.
 8. Kiểm tra phân quyền: khi đang đăng nhập Phụ huynh, gõ thẳng `/admin` vào thanh địa chỉ → hiện trang **403 – Không có quyền truy cập**.
 
 Muốn đưa dữ liệu về như ban đầu: bấm **"Khôi phục dữ liệu mẫu"** ở cuối sidebar.
@@ -127,7 +127,7 @@ Mọi hàm ghi trong `services/` đều là **hàm thuần**: nhận `db` cũ v�
 1. **Route guard:** trong `App.jsx`, mỗi nhánh `/admin`, `/teacher`, `/student`, `/parent` được bọc bởi `<RequireRole role="...">`. Chưa đăng nhập thì bị chuyển về `/login`. Đăng nhập sai vai trò thì thấy trang 403.
 2. **Menu riêng:** `components/layout/navigation.js` khai báo menu của từng vai trò.
 3. **Lọc dữ liệu theo người dùng:**
-   - Giảng viên chỉ thấy các lớp có `teacherId` trùng với mình. Nếu mở URL của lớp khác sẽ bị chặn (`ClassDetailPage`).
+   - Giáo viên chỉ thấy các lớp có `teacherId` trùng với mình. Nếu mở URL của lớp khác sẽ bị chặn (`ClassDetailPage`).
    - Học viên chỉ thấy lớp mình học. Bài test phải thuộc lớp của học viên mới được làm (`TakeTestPage`).
    - Phụ huynh chỉ xem được các con đã liên kết (`parent.childIds`). Không có nút nộp bài hay làm bài thi.
    - Quản lý xem chi tiết lớp ở **chế độ chỉ xem** (`readOnly`): không điểm danh, không chấm điểm.
@@ -201,7 +201,7 @@ createRegistration: wrap(training.createRegistration,
   (data) => supabase.from('registrations').insert({ ...data, status: 'Mới đăng ký' })),
 ```
 
-**Bước 5. Đăng nhập và phân quyền.** Thay `authService.authenticate` bằng `supabase.auth.signInWithPassword({ email, password })`. Tạo bảng `profiles(id, role, ref_id)` để lưu vai trò. Ma trận phân quyền nên được bảo vệ thêm ở phía server bằng **Row Level Security**, ví dụ: giảng viên chỉ được `select` và `update` bảng `attendance` của lớp có `teacher_id = auth.uid()`.
+**Bước 5. Đăng nhập và phân quyền.** Thay `authService.authenticate` bằng `supabase.auth.signInWithPassword({ email, password })`. Tạo bảng `profiles(id, role, ref_id)` để lưu vai trò. Ma trận phân quyền nên được bảo vệ thêm ở phía server bằng **Row Level Security**, ví dụ: giáo viên chỉ được `select` và `update` bảng `attendance` của lớp có `teacher_id = auth.uid()`.
 
 ### 7.3 Chuyển sang Firebase
 
@@ -221,8 +221,8 @@ Phần giao diện (`pages/`, `components/`) **không cần sửa**, vì giao di
 
 - 3 gói học: IELTS Foundation, IELTS Intensive, Tiếng Anh giao tiếp
 - 4 lớp: IF-01, II-01, GT-01 (online), IF-02
-- 3 giảng viên, 20 học viên, 12 phụ huynh (4 phụ huynh có 2 con)
-- Lịch học sinh tự động từ 16/11 đến 31/12/2026, có sẵn điểm danh các buổi trước 04/12
+- 3 giáo viên, 20 học viên, 12 phụ huynh (4 phụ huynh có 2 con)
+- Lịch học viên tự động từ 16/11 đến 31/12/2026, có sẵn điểm danh các buổi trước 04/12
 - 9 bài tập/bài test, trong đó có bài test trắc nghiệm 10 câu "Mini test Unit 1-3" và bài quiz 5 câu
-- Bài nộp đã chấm và chưa chấm, nhận xét của giảng viên, 4 đăng ký, 5 phản hồi
+- Bài nộp đã chấm và chưa chấm, nhận xét của giáo viên, 4 đăng ký, 5 phản hồi
 - 1 ca học bù được cố tình xếp trùng lịch để minh họa cảnh báo màu đỏ

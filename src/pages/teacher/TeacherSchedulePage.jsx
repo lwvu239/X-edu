@@ -1,4 +1,4 @@
-// ===== LỊCH GIẢNG DẠY (Giảng viên) =====
+// ===== LỊCH GIẢNG DẠY (Giáo viên) =====
 import { Link } from 'react-router-dom';
 import { CalendarClock, MapPin, Video, ArrowRight } from 'lucide-react';
 import { PageHeader, EmptyState } from '../../components/ui';

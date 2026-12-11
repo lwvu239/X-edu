@@ -1,5 +1,5 @@
 // ===== HỌC VIÊN & LỚP HỌC (Quản lý đào tạo) =====
-// Tab 1: tạo/sửa/xóa lớp, gán giảng viên, thêm học viên vào lớp. Tab 2: danh sách & hồ sơ học viên.
+// Tab 1: tạo/sửa/xóa lớp, gán giáo viên, thêm học viên vào lớp. Tab 2: danh sách & hồ sơ học viên.
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Plus, Pencil, Trash2, Users, Eye, UserPlus, UserMinus, School, MapPin, Video } from 'lucide-react';
@@ -15,7 +15,7 @@ export default function ClassesPage() {
   const [tab, setTab] = useState('classes');
   return (
     <div>
-      <PageHeader title="Học viên & Lớp học" subtitle="Tạo lớp, phân công giảng viên, xếp học viên và quản lý hồ sơ" />
+      <PageHeader title="Học viên & Lớp học" subtitle="Tạo lớp, phân công giáo viên, xếp học viên và quản lý hồ sơ" />
       <Tabs tabs={[{ key: 'classes', label: 'Lớp học' }, { key: 'students', label: 'Học viên' }]} active={tab} onChange={setTab} />
       {tab === 'classes' ? <ClassesTab /> : <StudentsTab />}
     </div>
@@ -42,7 +42,7 @@ function ClassesTab() {
   return (
     <div>
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <SearchInput value={search} onChange={setSearch} placeholder="Tìm lớp, giảng viên..." />
+        <SearchInput value={search} onChange={setSearch} placeholder="Tìm lớp, giáo viên..." />
         <button className="btn btn-primary" onClick={() => setEditing({})}><Plus className="h-4 w-4" /> Tạo lớp mới</button>
       </div>
       {list.length === 0 ? <div className="card"><EmptyState icon={School} title="Không tìm thấy lớp học" /></div> : (
@@ -119,7 +119,7 @@ function ClassForm({ cls, onClose }) {
             {db.packages.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
           </select>
         </Field>
-        <Field label="Giảng viên phụ trách" required>
+        <Field label="Giáo viên phụ trách" required>
           <select className="input" value={form.teacherId} onChange={set('teacherId')}>
             {db.teachers.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
           </select>

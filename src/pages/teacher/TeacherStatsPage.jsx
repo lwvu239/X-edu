@@ -1,4 +1,4 @@
-// ===== THỐNG KÊ LỚP DẠY (Giảng viên) =====
+// ===== THỐNG KÊ LỚP DẠY (Giáo viên) =====
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts';
 import { Download } from 'lucide-react';
 import { PageHeader, DemoBadge, EmptyState, ProgressBar } from '../../components/ui';

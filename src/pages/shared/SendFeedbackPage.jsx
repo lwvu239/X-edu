@@ -1,4 +1,4 @@
-// ===== GỬI PHẢN HỒI / HỖ TRỢ (Giảng viên, Học viên, Phụ huynh) =====
+// ===== GỬI PHẢN HỒI / HỖ TRỢ (Giáo viên, Học viên, Phụ huynh) =====
 // Phản hồi được đẩy vào trang "Hỗ trợ & Phản hồi" của Quản lý đào tạo.
 import { useState } from 'react';
 import { useOutletContext } from 'react-router-dom';

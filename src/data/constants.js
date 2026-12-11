@@ -2,7 +2,7 @@
 
 export const ROLES = {
   admin: { label: 'Quản lý đào tạo', home: '/admin' },
-  teacher: { label: 'Giảng viên', home: '/teacher' },
+  teacher: { label: 'Giáo viên', home: '/teacher' },
   student: { label: 'Học viên', home: '/student' },
   parent: { label: 'Phụ huynh', home: '/parent' },
 };

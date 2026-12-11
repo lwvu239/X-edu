@@ -18,7 +18,7 @@ import PackagesPage from './pages/admin/PackagesPage';
 import ClassesPage from './pages/admin/ClassesPage';
 import SchedulePage from './pages/admin/SchedulePage';
 import FeedbackAdminPage from './pages/admin/FeedbackAdminPage';
-// Giảng viên
+// Giáo viên
 import TeacherSchedulePage from './pages/teacher/TeacherSchedulePage';
 import TeacherClassesPage from './pages/teacher/TeacherClassesPage';
 import TeacherStatsPage from './pages/teacher/TeacherStatsPage';
